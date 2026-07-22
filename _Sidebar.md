@@ -1,6 +1,7 @@
 ### Lessons
 
 [[Home]]
+[[Browse by tag|Tags]]
 
 **Sealing & Auto-Unseal**
 
@@ -15,6 +16,3 @@
 
 - [[Namespaces and OIDC Login]]
 
----
-
-- [[Browse by tag|Tags]]

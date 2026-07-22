@@ -1,7 +1,6 @@
 # Static auto-unseal on Kubernetes
 
-**Tags:** openbao, kubernetes, security, auto-unseal, gitops
-
+**Tags:** [[openbao|tag-openbao]], [[kubernetes|tag-kubernetes]], [[security|tag-security]], [[auto-unseal|tag-auto-unseal]], [[gitops|tag-gitops]]
 This lesson explains how OpenBao (and its parent, HashiCorp Vault) protects its
 data, what "sealing" means, and how the *static* auto-unseal mechanism keeps the
 service available across restarts without a human pasting in keys. It assumes no
