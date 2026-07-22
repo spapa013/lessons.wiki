@@ -1,6 +1,7 @@
 # Transit auto-unseal, and how the consumer is bootstrapped
 
 **Tags:** [[openbao|tag-openbao]], [[kubernetes|tag-kubernetes]], [[security|tag-security]], [[auto-unseal|tag-auto-unseal]], [[transit|tag-transit]]
+
 This lesson explains Transit auto-unseal — a stronger alternative to the static
 key covered in [[Static Auto-Unseal on Kubernetes]] for unsealing OpenBao (or
 Vault) — why it is more secure, and how it answers the obvious objection: "if

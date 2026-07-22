@@ -1,6 +1,7 @@
 # Namespaces, auth mounts, and one OIDC login across them
 
 **Tags:** [[openbao|tag-openbao]], [[identity|tag-identity]], [[oidc|tag-oidc]], [[namespaces|tag-namespaces]], [[multi-tenancy|tag-multi-tenancy]], [[auth|tag-auth]]
+
 This lesson explains OpenBao **namespaces** — the mechanism that partitions one
 server into isolated tenants — how **auth methods** attach to them, and, in
 depth, how the **OIDC** auth method plus the identity store let a person log in

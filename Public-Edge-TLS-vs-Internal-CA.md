@@ -1,6 +1,7 @@
 # Public edge TLS vs. a private internal CA for a clustered service
 
 **Tags:** [[openbao|tag-openbao]], [[kubernetes|tag-kubernetes]], [[tls|tag-tls]], [[pki|tag-pki]], [[cert-manager|tag-cert-manager]], [[security|tag-security]]
+
 This lesson explains why a clustered service like OpenBao needs *two different
 kinds* of TLS certificate, how a private certificate authority (CA) is built with
 cert-manager, and why a single shared CA beats giving every node its own

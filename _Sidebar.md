@@ -1,6 +1,7 @@
 ### Lessons
 
 [[Home]]
+
 [[Browse by tag|Tags]]
 
 **Sealing & Auto-Unseal**
