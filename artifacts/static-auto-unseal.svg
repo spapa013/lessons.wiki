@@ -1,0 +1,98 @@
+<svg viewBox="0 0 780 600" xmlns="http://www.w3.org/2000/svg" role="img" font-family="ui-sans-serif, system-ui, sans-serif">
+  <title>OpenBao static auto-unseal: key lifecycle</title>
+  <desc>Two flows. A declarative config path from Git via ArgoCD into the pod's config. A secret key path where an operator creates a Kubernetes Secret that is delivered into the pod as a mounted file or an environment variable. At every boot the key is used to decrypt the root key and unseal the barrier.</desc>
+
+  <rect x="0" y="0" width="780" height="600" fill="#FFFFFF"/>
+
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#888780"/>
+    </marker>
+  </defs>
+
+  <!-- Legend -->
+  <rect x="20" y="16" width="14" height="14" rx="3" fill="#F1EFE8" stroke="#D3D1C7"/>
+  <text x="40" y="27" font-size="11" fill="#5F5E5A">declarative config (lives in git)</text>
+  <rect x="270" y="16" width="14" height="14" rx="3" fill="#FAEEDA" stroke="#FAC775"/>
+  <text x="290" y="27" font-size="11" fill="#5F5E5A">secret key material (never in git)</text>
+
+  <!-- SECTION 1 label -->
+  <text x="20" y="58" font-size="13" font-weight="700" fill="#2C2C2A">1 · Getting the key to the process</text>
+
+  <!-- Declarative path (left) -->
+  <rect x="20" y="74" width="160" height="52" rx="6" fill="#F1EFE8" stroke="#D3D1C7"/>
+  <text x="100" y="96" font-size="12" font-weight="700" text-anchor="middle" fill="#2C2C2A">Git · values.yaml</text>
+  <text x="100" y="112" font-size="10" text-anchor="middle" fill="#5F5E5A">chart pin + HCL config</text>
+
+  <rect x="20" y="150" width="160" height="46" rx="6" fill="#F1EFE8" stroke="#D3D1C7"/>
+  <text x="100" y="171" font-size="12" font-weight="700" text-anchor="middle" fill="#2C2C2A">GitOps sync</text>
+  <text x="100" y="186" font-size="10" text-anchor="middle" fill="#5F5E5A">applies config</text>
+  <line x1="100" y1="126" x2="100" y2="148" stroke="#888780" stroke-width="1.5" marker-end="url(#ah)"/>
+
+  <!-- Secret path (right) -->
+  <rect x="600" y="74" width="160" height="52" rx="6" fill="#F1EFE8" stroke="#D3D1C7"/>
+  <text x="680" y="96" font-size="12" font-weight="700" text-anchor="middle" fill="#2C2C2A">Operator</text>
+  <text x="680" y="112" font-size="10" text-anchor="middle" fill="#5F5E5A">openssl rand 32 bytes</text>
+
+  <rect x="600" y="150" width="160" height="46" rx="6" fill="#FAEEDA" stroke="#FAC775"/>
+  <text x="680" y="170" font-size="12" font-weight="700" text-anchor="middle" fill="#854F0B">K8s Secret</text>
+  <text x="680" y="185" font-size="10" text-anchor="middle" fill="#BA7517">32-byte AES key</text>
+  <line x1="680" y1="126" x2="680" y2="148" stroke="#888780" stroke-width="1.5" marker-end="url(#ah)"/>
+
+  <rect x="600" y="214" width="160" height="46" rx="6" fill="#FAEEDA" stroke="#FAC775" stroke-dasharray="5 3"/>
+  <text x="680" y="234" font-size="12" font-weight="700" text-anchor="middle" fill="#854F0B">file:// or env://</text>
+  <text x="680" y="249" font-size="10" text-anchor="middle" fill="#BA7517">mounted file or env var</text>
+  <line x1="680" y1="196" x2="680" y2="212" stroke="#888780" stroke-width="1.5" marker-end="url(#ah)"/>
+
+  <!-- POD container -->
+  <rect x="250" y="150" width="280" height="170" rx="8" fill="none" stroke="#888780" stroke-width="1.5"/>
+  <text x="390" y="170" font-size="12" font-weight="700" text-anchor="middle" fill="#2C2C2A">OpenBao server pod</text>
+
+  <rect x="266" y="184" width="118" height="50" rx="6" fill="#F1EFE8" stroke="#D3D1C7"/>
+  <text x="325" y="205" font-size="11" font-weight="700" text-anchor="middle" fill="#2C2C2A">Config</text>
+  <text x="325" y="220" font-size="9.5" text-anchor="middle" fill="#5F5E5A">seal "static" stanza</text>
+
+  <rect x="396" y="184" width="118" height="50" rx="6" fill="#FAEEDA" stroke="#FAC775"/>
+  <text x="455" y="205" font-size="11" font-weight="700" text-anchor="middle" fill="#854F0B">Seal key</text>
+  <text x="455" y="220" font-size="9.5" text-anchor="middle" fill="#BA7517">32 B in memory</text>
+
+  <rect x="266" y="250" width="118" height="50" rx="6" fill="#F1EFE8" stroke="#D3D1C7"/>
+  <text x="325" y="271" font-size="11" font-weight="700" text-anchor="middle" fill="#2C2C2A">Raft storage</text>
+  <text x="325" y="286" font-size="9.5" text-anchor="middle" fill="#5F5E5A">encrypted at rest</text>
+
+  <rect x="396" y="250" width="118" height="50" rx="6" fill="#F1EFE8" stroke="#D3D1C7"/>
+  <text x="455" y="271" font-size="11" font-weight="700" text-anchor="middle" fill="#2C2C2A">Listener :8200</text>
+  <text x="455" y="286" font-size="9.5" text-anchor="middle" fill="#5F5E5A">serves TLS</text>
+
+  <!-- arrows into pod -->
+  <line x1="180" y1="173" x2="264" y2="200" stroke="#888780" stroke-width="1.5" marker-end="url(#ah)"/>
+  <line x1="598" y1="237" x2="516" y2="212" stroke="#888780" stroke-width="1.5" marker-end="url(#ah)"/>
+
+  <!-- divider -->
+  <line x1="20" y1="350" x2="760" y2="350" stroke="#D3D1C7" stroke-width="1" stroke-dasharray="3 3"/>
+
+  <!-- SECTION 2 label -->
+  <text x="20" y="378" font-size="13" font-weight="700" fill="#2C2C2A">2 · Using the key — auto-unseal at every boot</text>
+
+  <rect x="20" y="396" width="170" height="56" rx="6" fill="#F1EFE8" stroke="#D3D1C7"/>
+  <text x="105" y="419" font-size="11.5" font-weight="700" text-anchor="middle" fill="#2C2C2A">Encrypted root key</text>
+  <text x="105" y="435" font-size="10" text-anchor="middle" fill="#5F5E5A">read from Raft storage</text>
+
+  <rect x="305" y="396" width="170" height="56" rx="6" fill="#FAEEDA" stroke="#FAC775"/>
+  <text x="390" y="419" font-size="11.5" font-weight="700" text-anchor="middle" fill="#854F0B">Decrypt root key</text>
+  <text x="390" y="435" font-size="10" text-anchor="middle" fill="#BA7517">seal key unwraps it</text>
+
+  <rect x="590" y="396" width="170" height="56" rx="6" fill="#F1EFE8" stroke="#D3D1C7"/>
+  <text x="675" y="419" font-size="11.5" font-weight="700" text-anchor="middle" fill="#2C2C2A">Barrier unsealed</text>
+  <text x="675" y="435" font-size="10" text-anchor="middle" fill="#5F5E5A">serves API/UI, no human</text>
+
+  <line x1="190" y1="424" x2="303" y2="424" stroke="#888780" stroke-width="1.5" marker-end="url(#ah)"/>
+  <line x1="475" y1="424" x2="588" y2="424" stroke="#888780" stroke-width="1.5" marker-end="url(#ah)"/>
+  <!-- seal key feeds decrypt -->
+  <path d="M455 234 C455 320 390 330 390 394" fill="none" stroke="#BA7517" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ah)"/>
+
+  <!-- init note -->
+  <rect x="20" y="476" width="740" height="44" rx="6" fill="#F1EFE8" stroke="#D3D1C7"/>
+  <text x="36" y="496" font-size="11" font-weight="700" fill="#2C2C2A">One-time init:</text>
+  <text x="36" y="512" font-size="10.5" fill="#5F5E5A">operator init → recovery keys + root token handed to operator. With auto-unseal these are recovery keys, not unseal keys — the seal does the unsealing.</text>
+</svg>

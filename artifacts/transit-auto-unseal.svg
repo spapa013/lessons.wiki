@@ -1,0 +1,73 @@
+<svg viewBox="0 0 780 470" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, system-ui, sans-serif" role="img">
+  <title>Transit auto-unseal and consumer bootstrapping</title>
+  <desc>The consumer OpenBao logs in to a separate Transit OpenBao using its Kubernetes ServiceAccount token, receives a short-lived transit token, sends its encrypted root key for decryption, gets the plaintext root key back, and unseals. The Transit instance holds the encryption key, which never leaves it, and its own seal (manual Shamir or hardware) terminates the regress.</desc>
+
+  <rect x="0" y="0" width="780" height="470" fill="#FFFFFF"/>
+
+  <defs>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#888780"/>
+    </marker>
+  </defs>
+
+  <text x="390" y="34" font-size="14" font-weight="700" text-anchor="middle" fill="#2C2C2A">Transit auto-unseal: the consumer never holds the key</text>
+
+  <!-- Consumer box -->
+  <rect x="30" y="70" width="250" height="216" rx="8" fill="none" stroke="#888780" stroke-width="1.5"/>
+  <text x="155" y="92" font-size="12.5" font-weight="700" text-anchor="middle" fill="#2C2C2A">Consumer OpenBao</text>
+  <text x="155" y="107" font-size="9.5" text-anchor="middle" fill="#5F5E5A">the main cluster</text>
+
+  <rect x="48" y="118" width="214" height="42" rx="6" fill="#F1EFE8" stroke="#D3D1C7"/>
+  <text x="155" y="139" font-size="10.5" font-weight="700" text-anchor="middle" fill="#2C2C2A">encrypted root key</text>
+  <text x="155" y="152" font-size="9" text-anchor="middle" fill="#5F5E5A">sits in its storage</text>
+
+  <rect x="48" y="168" width="214" height="38" rx="6" fill="#F1EFE8" stroke="#D3D1C7"/>
+  <text x="155" y="192" font-size="10.5" text-anchor="middle" fill="#5F5E5A">sealed — can't read its data</text>
+
+  <rect x="48" y="214" width="214" height="42" rx="6" fill="#E6F1FB" stroke="#85B7EB"/>
+  <text x="155" y="235" font-size="10.5" font-weight="700" text-anchor="middle" fill="#0C447C">⑤ root key in memory</text>
+  <text x="155" y="248" font-size="9" text-anchor="middle" fill="#185FA5">→ unseals, serves</text>
+
+  <!-- Transit box -->
+  <rect x="500" y="70" width="250" height="216" rx="8" fill="none" stroke="#888780" stroke-width="1.5"/>
+  <text x="625" y="92" font-size="12.5" font-weight="700" text-anchor="middle" fill="#2C2C2A">Transit OpenBao</text>
+  <text x="625" y="107" font-size="9.5" text-anchor="middle" fill="#5F5E5A">root of trust</text>
+
+  <rect x="518" y="118" width="214" height="42" rx="6" fill="#E6F1FB" stroke="#85B7EB"/>
+  <text x="625" y="139" font-size="10.5" font-weight="700" text-anchor="middle" fill="#0C447C">encryption key</text>
+  <text x="625" y="152" font-size="9" text-anchor="middle" fill="#185FA5">never leaves Transit</text>
+
+  <rect x="518" y="168" width="214" height="38" rx="6" fill="#F1EFE8" stroke="#D3D1C7"/>
+  <text x="625" y="192" font-size="10.5" text-anchor="middle" fill="#5F5E5A">Kubernetes auth method</text>
+
+  <rect x="518" y="214" width="214" height="42" rx="6" fill="#F1EFE8" stroke="#D3D1C7"/>
+  <text x="625" y="239" font-size="10.5" text-anchor="middle" fill="#5F5E5A">decrypt-only policy</text>
+
+  <!-- exchange arrows -->
+  <text x="390" y="128" font-size="9.5" text-anchor="middle" fill="#5F5E5A">① login (ServiceAccount token)</text>
+  <line x1="282" y1="134" x2="498" y2="134" stroke="#888780" stroke-width="1.4" marker-end="url(#r)"/>
+
+  <text x="390" y="168" font-size="9.5" text-anchor="middle" fill="#5F5E5A">② short-lived transit token</text>
+  <line x1="498" y1="174" x2="282" y2="174" stroke="#888780" stroke-width="1.4" marker-end="url(#r)"/>
+
+  <text x="390" y="208" font-size="9.5" text-anchor="middle" fill="#5F5E5A">③ encrypted root key</text>
+  <line x1="282" y1="214" x2="498" y2="214" stroke="#888780" stroke-width="1.4" marker-end="url(#r)"/>
+
+  <text x="390" y="248" font-size="9.5" text-anchor="middle" fill="#5F5E5A">④ plaintext root key</text>
+  <line x1="498" y1="254" x2="282" y2="254" stroke="#888780" stroke-width="1.4" marker-end="url(#r)"/>
+
+  <!-- notes -->
+  <rect x="30" y="312" width="250" height="74" rx="6" fill="#F1EFE8" stroke="#D3D1C7"/>
+  <text x="42" y="332" font-size="10" font-weight="700" fill="#2C2C2A">Bootstrap credential</text>
+  <text x="42" y="349" font-size="9.5" fill="#5F5E5A">The SA token is minted and rotated by</text>
+  <text x="42" y="362" font-size="9.5" fill="#5F5E5A">the kubelet — a platform identity, not</text>
+  <text x="42" y="375" font-size="9.5" fill="#5F5E5A">a secret you store.</text>
+
+  <rect x="500" y="312" width="250" height="74" rx="6" fill="#F1EFE8" stroke="#D3D1C7"/>
+  <text x="512" y="332" font-size="10" font-weight="700" fill="#2C2C2A">Where the regress ends</text>
+  <text x="512" y="349" font-size="9.5" fill="#5F5E5A">Transit's own seal (manual Shamir or</text>
+  <text x="512" y="362" font-size="9.5" fill="#5F5E5A">a TPM/HSM) terminates it — one small,</text>
+  <text x="512" y="375" font-size="9.5" fill="#5F5E5A">pinnable, isolated instance.</text>
+
+  <text x="390" y="416" font-size="10.5" text-anchor="middle" fill="#2C2C2A">The key never leaves Transit; the consumer holds only a revocable, platform-issued identity.</text>
+</svg>
