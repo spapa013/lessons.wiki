@@ -26,6 +26,9 @@ a `Tags:` line at the top for cross-cutting themes.
 - [[Namespaces and OIDC Login]] — how namespaces partition one server into
   isolated tenants, how auth methods mount per namespace, and how one OIDC login
   reaches many namespaces.
+- [[OIDC Login to Authorization]] — the identity chain inside one namespace:
+  roles as login gates, entities and aliases, group-mapped policies, and
+  templated per-person grants.
 
 ## Cluster Hardware
 

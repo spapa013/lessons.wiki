@@ -3,6 +3,7 @@
 Lessons tagged `openbao`:
 
 - [[Namespaces, auth mounts, and one OIDC login across them|Namespaces-and-OIDC-Login]]
+- [[OIDC login to authorization: roles, entities, groups, and policies|OIDC-Login-to-Authorization]]
 - [[Public edge TLS vs. a private internal CA for a clustered service|Public-Edge-TLS-vs-Internal-CA]]
 - [[Root Token Ceremonies and Shamir Shares|Root-Token-Ceremonies-and-Shamir-Shares]]
 - [[Secrets management on Kubernetes|Secrets-Management-on-Kubernetes]]

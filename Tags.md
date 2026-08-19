@@ -8,7 +8,7 @@ Browse lessons by tag. The count is how many lessons carry each tag.
 - [[api-server|tag-api-server]] — 1
 - [[argocd|tag-argocd]] — 1
 - [[audit|tag-audit]] — 1
-- [[auth|tag-auth]] — 2
+- [[auth|tag-auth]] — 3
 - [[auto-unseal|tag-auto-unseal]] — 2
 - [[backup|tag-backup]] — 2
 - [[batch|tag-batch]] — 1
@@ -44,7 +44,7 @@ Browse lessons by tag. The count is how many lessons carry each tag.
 - [[hardware|tag-hardware]] — 3
 - [[helm|tag-helm]] — 1
 - [[high-availability|tag-high-availability]] — 2
-- [[identity|tag-identity]] — 1
+- [[identity|tag-identity]] — 2
 - [[images|tag-images]] — 1
 - [[ingress|tag-ingress]] — 1
 - [[inventory|tag-inventory]] — 33
@@ -72,13 +72,14 @@ Browse lessons by tag. The count is how many lessons carry each tag.
 - [[nfs|tag-nfs]] — 1
 - [[nvidia|tag-nvidia]] — 3
 - [[observability|tag-observability]] — 3
-- [[oidc|tag-oidc]] — 2
-- [[openbao|tag-openbao]] — 6
+- [[oidc|tag-oidc]] — 3
+- [[openbao|tag-openbao]] — 7
 - [[opentelemetry|tag-opentelemetry]] — 1
 - [[operators|tag-operators]] — 2
 - [[persistent-volumes|tag-persistent-volumes]] — 1
 - [[pki|tag-pki]] — 2
 - [[pod-security|tag-pod-security]] — 1
+- [[policies|tag-policies]] — 1
 - [[postgres|tag-postgres]] — 1
 - [[power|tag-power]] — 1
 - [[prometheus|tag-prometheus]] — 1

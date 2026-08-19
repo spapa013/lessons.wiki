@@ -17,6 +17,7 @@
 **Identity & Multi-Tenancy**
 
 - [[Namespaces and OIDC Login]]
+- [[OIDC Login to Authorization]]
 
 **Cluster Hardware**
 
